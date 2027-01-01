@@ -65,6 +65,7 @@
       "school_accounts.db"
     ],
     "asar": true,
+    "npmRebuild": false,
     "asarUnpack": [
       "node_modules/sqlite3/**/*"
     ],
