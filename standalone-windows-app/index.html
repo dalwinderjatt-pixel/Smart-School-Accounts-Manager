@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartSchool Accounts Manager — Offline Desktop Edition</title>
+  <meta name="description" content="Offline-first traditional school accounting register with dual-column cash/day registers, Excel/CSV reports, and local JSON backup." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./assets/fonts.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="App.toggleSidebar(false)"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <img src="./assets/school-crest.svg" alt="School Crest" class="brand-crest" />
+          <div>
+            <h1 class="brand-title">SmartSchool Accounts<br/>Manager</h1>
+            <p class="brand-sub">Official Digital Ledger</p>
+          </div>
+        </div>
+        <button type="button" class="sidebar-close-btn" onclick="App.toggleSidebar(false)" aria-label="Hide sidebar" title="Hide Sidebar">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-status">
+        <div class="status-row">
+          <span>System Status</span>
+          <span class="status-online">● Offline Local DB Ready</span>
+        </div>
+        <div class="status-row">
+          <span>Storage Engine</span>
+          <span class="status-mode">IndexedDB + Local</span>
+        </div>
+      </div>
+
+      <div class="sidebar-credit">
+        <div class="credit-label">Designed and Developed by :</div>
+        <div class="credit-name">Mr. Dalwinder Singh</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <header class="top-header">
+        <div class="header-left">
+          <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" onclick="App.handleHeaderSidebarToggle()" aria-label="Toggle sidebar" title="Hide / Show Sidebar">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="school-meta">
+            <span class="meta-label">Institution Profile</span>
+            <span id="header-school-name" class="school-name">SHRI GURU TEG BAHADUR PLATINUM SCHOOL</span>
+            <span class="mobile-dev-credit">Dev: <strong>Mr. Dalwinder Singh</strong></span>
+          </div>
+        </div>
+
+        <div class="header-dev-pill">
+          <span class="pill-label">Designed and Developed by :</span>
+          <span class="pill-name">Mr. Dalwinder Singh</span>
+        </div>
+
+        <div class="header-right">
+          <div class="fy-box">
+            <span class="fy-label">Financial Year</span>
+            <span id="header-fy-badge" class="fy-badge">...</span>
+          </div>
+          <div class="header-divider"></div>
+          <div class="role-box">
+            <div id="header-admin-avatar" class="role-avatar">AD</div>
+            <div>
+              <span class="role-label">Role: Administrator</span>
+              <span id="header-admin-name" class="role-name">Accountant</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Overdraft Warning Banner -->
+      <div id="overdraft-banner-root"></div>
+
+      <!-- Page Viewport -->
+      <div class="content-scroll">
+        <div id="page-root" class="page-root"></div>
+
+        <!-- Persistent Footer -->
+        <footer class="app-footer no-print">
+          <div class="footer-left">
+            <span class="footer-title">SmartSchool Accounts Manager</span>
+            <span>•</span>
+            <span class="footer-sub">Official Offline Financial Management</span>
+          </div>
+          <div class="footer-credit-pill">
+            <span class="pill-label">Designed and Developed by :</span>
+            <span class="pill-name">Mr. Dalwinder Singh</span>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Global Modals Root -->
+  <div id="modal-root"></div>
+
+  <!-- Offline Scripts -->
+  <script src="./assets/exceljs.min.js"></script>
+  <script src="./assets/icons.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

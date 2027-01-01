@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.daily-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 768px) {
+  .daily-kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 6mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    font-family: "Segoe UI", Arial, Helvetica, "Noto Sans", sans-serif !important;
+    font-synthesis: weight !important;
+  }
+
+  #print-area,
+  #print-area *,
+  .print-area,
+  .print-area * {
+    font-family: "Segoe UI", Arial, Helvetica, "Noto Sans", sans-serif !important;
+    font-style: normal !important;
+    font-synthesis: weight !important;
+    font-variant-numeric: normal !important;
+    font-feature-settings: normal !important;
+  }
+
+  #print-area .font-serif,
+  .print-area .font-serif {
+    font-family: Georgia, "Times New Roman", serif !important;
+  }
+
+  #print-area .font-mono,
+  .print-area .font-mono {
+    font-family: "Segoe UI", Roboto, Arial, Helvetica, "Noto Sans", sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.015em;
+  }
+
+  #print-area td.text-right,
+  .print-area td.text-right,
+  #print-area .tabular-nums,
+  .print-area .tabular-nums {
+    font-family: "Segoe UI", Roboto, Arial, Helvetica, "Noto Sans", sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em;
+    -webkit-text-stroke: 0.25px currentColor;
+  }
+
+  #print-area div,
+  #print-area table,
+  .print-area div,
+  .print-area table {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #root,
+  #root > div,
+  main {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  aside,
+  header,
+  nav,
+  button,
+  input,
+  select,
+  .no-print {
+    display: none !important;
+  }
+
+  #print-area,
+  .print-area,
+  .print-area .flex-col,
+  .print-area .flex-1,
+  .print-area .overflow-auto,
+  .print-area .overflow-hidden {
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    page-break-inside: auto;
+    overflow: visible !important;
+  }
+
+  #print-area,
+  .print-area {
+    border: 2px solid #141414 !important;
+  }
+
+  .print-footer-credit {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    font-size: 10px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-signatures-block {
+    display: flex !important;
+    width: 100% !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* CRITICAL: Dual-Column Register Layout (higher specificity than .print-area .flex-col) */
+  #print-area .grid-cols-2,
+  .print-area .grid-cols-2 {
+    display: table !important;
+    table-layout: fixed !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse !important;
+  }
+
+  #print-area .grid-cols-2 > div,
+  .print-area .grid-cols-2 > div {
+    display: table-cell !important;
+    width: 50% !important;
+    vertical-align: top !important;
+    box-sizing: border-box !important;
+  }
+
+  .print-area .divide-x-2 > div:first-child,
+  .print-area .grid-cols-2 > div:first-child {
+    border-right: 2px solid #141414 !important;
+  }
+
+  .daily-header-compact {
+    padding: 6px 12px !important;
+  }
+  .daily-header-compact h2 { font-size: 10px !important; }
+  .daily-header-compact h3 { font-size: 14px !important; margin-top: 1px !important; }
+
+  .print-area .daily-kpi-strip {
+    display: table !important;
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+  .print-area .daily-kpi-strip > div {
+    display: table-cell !important;
+    width: 25% !important;
+    padding: 5px 8px !important;
+    border-top: none !important;
+    border-right: 1px solid #141414 !important;
+  }
+  .print-area .daily-kpi-strip > div:last-child { border-right: none !important; }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+  }
+
+  thead {
+    display: table-header-group !important;
+    position: static !important;
+    top: auto !important;
+  }
+
+  tbody {
+    display: table-row-group !important;
+  }
+
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+
+  th, td {
+    border-color: #141414 !important;
+    word-break: break-word !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+

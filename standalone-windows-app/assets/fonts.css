@@ -1,0 +1,12 @@
+/* Offline Desktop-Optimized Typography (Windows + Cross-Platform) */
+:root {
+  --font-sans: "Segoe UI", "Nirmala UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", Times, serif;
+  --font-mono: "Consolas", "Cascadia Mono", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
