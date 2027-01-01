@@ -24,35 +24,53 @@ jobs:
           node-version: '20'
           cache: npm
 
-      - name: Show environment
+      - name: Check environment
         shell: pwsh
         run: |
           node -v
           npm -v
-          node -p "process.arch"
 
       - name: Install project dependencies
-        run: npm install
+        shell: pwsh
+        run: |
+          npm install --include=optional
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Set Electron 22 for Windows 7
+        shell: pwsh
+        run: |
+          npm install --save-dev --save-exact electron@22.3.27
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Fix Rollup Windows native dependency
         shell: pwsh
         run: |
           $rollupVersion = node -p "require('rollup/package.json').version"
           Write-Host "Rollup version: $rollupVersion"
-          npm install --no-save "@rollup/rollup-win32-x64-msvc@$rollupVersion"
+
+          npm install --no-save --package-lock=false --include=optional "@rollup/rollup-win32-x64-msvc@$rollupVersion"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Set Electron 22 for Windows 7
-        run: npm install --save-dev --save-exact electron@22.3.27
+          node -e "require('@rollup/rollup-win32-x64-msvc'); console.log('Rollup native module OK')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build application
-        run: npm run build
+        shell: pwsh
+        run: |
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Rebuild SQLite for 32-bit Electron
-        run: npx @electron/rebuild -f -w sqlite3 --arch ia32 --version 22.3.27
+        shell: pwsh
+        run: |
+          npx @electron/rebuild -f -w sqlite3 --arch ia32 --version 22.3.27
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build Windows 7 32-bit EXE
-        run: npx electron-builder --win --ia32 --publish never
+        shell: pwsh
+        run: |
+          npx electron-builder --win --ia32 --publish never
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload EXE files
         uses: actions/upload-artifact@v4
