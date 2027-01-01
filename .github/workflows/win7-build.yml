@@ -22,39 +22,57 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: npm
-
-      - name: Show environment
-        shell: pwsh
-        run: |
-          node -v
-          npm -v
-          node -p "process.arch"
 
       - name: Install project dependencies
-        run: npm install
-
-      - name: Fix Rollup Windows native dependency
         shell: pwsh
         run: |
-          $rollupVersion = node -p "require('rollup/package.json').version"
-          Write-Host "Rollup version: $rollupVersion"
-          npm install --no-save "@rollup/rollup-win32-x64-msvc@$rollupVersion"
+          npm install --include=optional
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Set Electron 22 for Windows 7
-        run: npm install --save-dev --save-exact electron@22.3.27
+      - name: Install Electron 22.3.27
+        shell: pwsh
+        run: |
+          npm install --save-dev --save-exact electron@22.3.27
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Restore Rollup native dependency
+        shell: pwsh
+        run: |
+          $version = node -p "require('rollup/package.json').version"
+          Write-Host "Rollup version: $version"
+
+          npm install --no-save --package-lock=false --include=optional "@rollup/rollup-win32-x64-msvc@$version"
+
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          node -e "require('@rollup/rollup-win32-x64-msvc'); console.log('ROLLUP OK')"
+
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify Electron version
+        shell: pwsh
+        run: |
+          node -p "require('electron/package.json').version"
 
       - name: Build application
-        run: npm run build
+        shell: pwsh
+        run: |
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Rebuild SQLite for 32-bit Electron
-        run: npx @electron/rebuild -f -w sqlite3 --arch ia32 --version 22.3.27
+      - name: Rebuild SQLite for 32-bit
+        shell: pwsh
+        run: |
+          npx @electron/rebuild -f -w sqlite3 --arch ia32 --version 22.3.27
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Build Windows 7 32-bit EXE
-        run: npx electron-builder --win --ia32 --publish never
+      - name: Build Windows 7 EXE
+        shell: pwsh
+        run: |
+          npx electron-builder --win --ia32 --publish never
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Upload EXE files
+      - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: SchoolAccountsRegister-Windows7-32bit
