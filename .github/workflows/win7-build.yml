@@ -1,0 +1,44 @@
+
+name: Windows 7 32-bit EXE Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Pin Windows 7 compatible Electron
+        run: npm install --save-dev --save-exact electron@22.3.27
+
+      - name: Build application
+        run: npm run build
+
+      - name: Rebuild SQLite for 32-bit Electron
+        run: npx @electron/rebuild -f -w sqlite3 --arch ia32 --version 22.3.27
+
+      - name: Build Windows 32-bit EXE
+        run: npx electron-builder --win --ia32 --publish never
+
+      - name: Upload EXE files
+        uses: actions/upload-artifact@v4
+        with:
+          name: SchoolAccountsRegister-Windows7-32bit
+          path: release/
+          if-no-files-found: error
+          
