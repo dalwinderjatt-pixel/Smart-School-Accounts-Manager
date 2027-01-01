@@ -7,6 +7,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: windows-latest
@@ -19,11 +22,27 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
 
-      - name: Install dependencies
+      - name: Show environment
+        shell: pwsh
+        run: |
+          node -v
+          npm -v
+          node -p "process.arch"
+
+      - name: Install project dependencies
         run: npm install
 
-      - name: Pin Windows 7 compatible Electron
+      - name: Fix Rollup Windows native dependency
+        shell: pwsh
+        run: |
+          $rollupVersion = node -p "require('rollup/package.json').version"
+          Write-Host "Rollup version: $rollupVersion"
+          npm install --no-save "@rollup/rollup-win32-x64-msvc@$rollupVersion"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Set Electron 22 for Windows 7
         run: npm install --save-dev --save-exact electron@22.3.27
 
       - name: Build application
@@ -32,7 +51,7 @@ jobs:
       - name: Rebuild SQLite for 32-bit Electron
         run: npx @electron/rebuild -f -w sqlite3 --arch ia32 --version 22.3.27
 
-      - name: Build Windows 32-bit EXE
+      - name: Build Windows 7 32-bit EXE
         run: npx electron-builder --win --ia32 --publish never
 
       - name: Upload EXE files
@@ -41,4 +60,4 @@ jobs:
           name: SchoolAccountsRegister-Windows7-32bit
           path: release/
           if-no-files-found: error
-          
+          retention-days: 14
